@@ -1,0 +1,29 @@
+# Local PostgreSQL for development:  docker compose up -d db
+# Full stack in containers:          docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: moon
+      POSTGRES_PASSWORD: moon
+      POSTGRES_DB: moon_solar
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moon"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://moon:moon@db:5432/moon_solar
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your shell or a .env file}
+      NODE_ENV: production
+    ports: ["4000:4000"]
+    profiles: [full]
+
+volumes:
+  pgdata:

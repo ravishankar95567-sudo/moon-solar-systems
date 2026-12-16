@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-preview/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vercel
+coverage/
+e2e/shots/
+deploy/
+dist-static/
+!client/.env.demo
+!client/.env.static
